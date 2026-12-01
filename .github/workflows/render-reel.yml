@@ -1,0 +1,35 @@
+name: Render MØNO Reel
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: Repository-relative JSON manifest
+        required: true
+        default: episodes/reel_001/manifest.json
+      output:
+        description: Output MP4 path
+        required: true
+        default: outputs/mono-reel.mp4
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Render approved media
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          OUTPUT: ${{ inputs.output }}
+        run: python tools/render_reel.py --manifest "$MANIFEST" --output "$OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mono-final-mp4
+          path: ${{ inputs.output }}
+          if-no-files-found: error
+          retention-days: 7
