@@ -1,42 +1,42 @@
 # NOVA VIDEO AUTOPILOT
 
-A mobile-first, on-demand video production workspace. The current focus is MØNO — Episode 001: THE ARRIVAL, with a new short-form Reels workflow.
+A mobile-first, on-demand video production workspace. The current focus is MØNO short-form Reels.
 
-## Project goals
-
+## Goals
 - Plan scenes, narration, sound and subtitles.
-- Keep a consistent character identity across shots.
+- Keep a consistent MØNO identity across shots.
 - Prepare OminiUI/MCP creative workflows and import approved outputs.
-- Assemble user-approved media into a finished video.
-- Prefer local/free tools and transparent production status.
+- Assemble user-approved media into a finished MP4.
+- Prefer mobile-first workflows and transparent production status.
 
 ## Principles
-
-- No paid API, subscription, trial, or AI quota is used without explicit approval.
+- No paid API, subscription, trial or AI quota without explicit approval.
 - Keep API keys and secrets out of the repository.
-- Never label a storyboard, placeholder, or text-card render as a finished cinematic video.
+- Never label a storyboard or placeholder render as a finished cinematic video.
 - Prefer mobile-first workflows and local media handling.
 
-## Current project files
-
-- [Episode 001 script](docs/EPISODE_001_THE_ARRIVAL.md)
-- [Episode 001 production pack](docs/EPISODE_001_PRODUCTION_PACK.md)
-- [Canonical MØNO character bible V2](docs/MONO_CHARACTER_BIBLE_V2.md) — the user-supplied 2026-12-01 reference image is now the visual source of truth; this supersedes conflicting older character descriptions.
-- [OminiUI × NOVA workflow](docs/OMINIUI_MONO_WORKFLOW.md)
-- [30-second MØNO Reels format](docs/MONO_REELS_FORMAT.md)
-- [Free Android workflow](docs/FREE_ANDROID_WORKFLOW.md)
-- [Provider integration roadmap](docs/PROVIDER_INTEGRATION_ROADMAP.md)
+## Key files
+- Canonical character bible: docs/MONO_CHARACTER_BIBLE_V2.md
+- OminiUI workflow: docs/OMINIUI_MONO_WORKFLOW.md
+- OminiUI + MITO compatibility: docs/OMINIUI_MITO_COMPATIBILITY.md
+- Reel 001 script: docs/REEL_001_REPLAYING_CONVERSATIONS.md
+- Render manifest example: episodes/reel_001/manifest.example.json
+- FFmpeg MP4 renderer: tools/render_reel.py
+- GitHub Actions render guide: docs/RENDER_PIPELINE.md
 
 ## Current status
+- MØNO V2 identity and first short script are documented.
+- OminiUI workflow is documented.
+- MITO MCP has an OAuth compatibility blocker in upstream OminiUI; no false connection is claimed.
+- FFmpeg MP4 assembly code and manual GitHub Actions workflow are added; actual approved media is still required.
+- Cinematic clips and narration have not yet been generated.
+- GitHub Pages serves the static frontend only; it is not a persistent OminiUI host.
 
-- Episode 001 story and shot plan: drafted.
-- Canonical MØNO V2 visual identity: documented from the supplied reference image.
-- OminiUI handoff: documented; actual MCP connection still requires a running OminiUI instance and configured servers.
-- NOVA browser prototype: available under `frontend/`; its current canvas renderer is a basic WebM prototype, not the finished episode.
-- Cinematic scene clips and final voice tracks: not yet produced.
-- MP4 export: not yet implemented.
-- Piper narration API: backend code exists but requires deployment and voice models; GitHub Pages alone cannot run it.
+## Build a final MP4
+1. Generate and review scene clips using a provider you can access.
+2. Put approved clips, narration, music and optional SRT into episodes/reel_001/assets/.
+3. Copy manifest.example.json to manifest.json and update the real file paths.
+4. Run the Python renderer or use Actions → Render MØNO Reel.
+5. Review the MP4 end-to-end before publishing.
 
-## Free production policy
-
-The first suggested Android editor is LibreCuts via its official F-Droid listing. It is beta software; test a short clip before using it for a final export. No paid provider should be invoked without explicit approval.
+See docs/RENDER_PIPELINE.md.
