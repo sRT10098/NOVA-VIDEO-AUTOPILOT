@@ -1,42 +1,35 @@
 # NOVA VIDEO AUTOPILOT
 
-A mobile-first, on-demand video production workspace. The current focus is MØNO short-form Reels.
+A mobile-first, on-demand video production workspace. Current focus: MØNO short-form Reels.
 
 ## Goals
 - Plan scenes, narration, sound and subtitles.
-- Keep a consistent MØNO identity across shots.
+- Preserve the canonical MØNO V2 identity.
 - Prepare OminiUI/MCP creative workflows and import approved outputs.
-- Assemble user-approved media into a finished MP4.
-- Prefer mobile-first workflows and transparent production status.
-
-## Principles
-- No paid API, subscription, trial or AI quota without explicit approval.
-- Keep API keys and secrets out of the repository.
-- Never label a storyboard or placeholder render as a finished cinematic video.
-- Prefer mobile-first workflows and local media handling.
+- Generate an offline motion-graphics fallback with no paid API.
+- Assemble approved media into a finished MP4.
 
 ## Key files
 - Canonical character bible: docs/MONO_CHARACTER_BIBLE_V2.md
 - OminiUI workflow: docs/OMINIUI_MONO_WORKFLOW.md
 - OminiUI + MITO compatibility: docs/OMINIUI_MITO_COMPATIBILITY.md
 - Reel 001 script: docs/REEL_001_REPLAYING_CONVERSATIONS.md
-- Render manifest example: episodes/reel_001/manifest.example.json
-- FFmpeg MP4 renderer: tools/render_reel.py
-- GitHub Actions render guide: docs/RENDER_PIPELINE.md
+- Offline MØNO generator: tools/generate_mono_reel.py
+- Offline generator guide: docs/OFFLINE_MONO_GENERATOR.md
+- Offline GitHub Actions workflow: .github/workflows/generate-mono-reel.yml
+- FFmpeg assembly renderer: tools/render_reel.py
+- FFmpeg render guide: docs/RENDER_PIPELINE.md
 
 ## Current status
-- MØNO V2 identity and first short script are documented.
-- OminiUI workflow is documented.
-- MITO MCP has an OAuth compatibility blocker in upstream OminiUI; no false connection is claimed.
-- FFmpeg MP4 assembly code and manual GitHub Actions workflow are added; actual approved media is still required.
-- Cinematic clips and narration have not yet been generated.
-- GitHub Pages serves the static frontend only; it is not a persistent OminiUI host.
+- Canonical MØNO V2 identity and first short script are documented.
+- Offline 30-second motion-graphics generator is available; it creates a real MP4 without paid API credits.
+- The offline style is 2D motion graphics, not photorealistic AI footage.
+- The FFmpeg assembly stage can combine reviewed clips, narration, music and captions.
+- MITO MCP uses OAuth; upstream OminiUI integration needs a compatible OAuth client or a supported hosted client.
+- Cinematic AI footage still requires an authorized video provider and available credits.
 
-## Build a final MP4
-1. Generate and review scene clips using a provider you can access.
-2. Put approved clips, narration, music and optional SRT into episodes/reel_001/assets/.
-3. Copy manifest.example.json to manifest.json and update the real file paths.
-4. Run the Python renderer or use Actions → Render MØNO Reel.
-5. Review the MP4 end-to-end before publishing.
+## Generate a preview
+Run Actions → Generate MØNO Offline Reel. Download the `mono-reel-001-offline` artifact after the workflow succeeds.
 
-See docs/RENDER_PIPELINE.md.
+## Assemble cinematic footage
+Add reviewed scene clips and audio to the episode assets folder, prepare a manifest, then run the FFmpeg render workflow.
