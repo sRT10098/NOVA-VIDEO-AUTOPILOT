@@ -1,11 +1,12 @@
 # NOVA VIDEO AUTOPILOT
 
-A mobile-first, on-demand video production workspace. The current focus is MØNO — Episode 001: THE ARRIVAL.
+A mobile-first, on-demand video production workspace. The current focus is MØNO — Episode 001: THE ARRIVAL, with a new short-form Reels workflow.
 
 ## Project goals
 
 - Plan scenes, narration, sound and subtitles.
 - Keep a consistent character identity across shots.
+- Prepare OminiUI/MCP creative workflows and import approved outputs.
 - Assemble user-approved media into a finished video.
 - Prefer local/free tools and transparent production status.
 
@@ -20,13 +21,17 @@ A mobile-first, on-demand video production workspace. The current focus is MØNO
 
 - [Episode 001 script](docs/EPISODE_001_THE_ARRIVAL.md)
 - [Episode 001 production pack](docs/EPISODE_001_PRODUCTION_PACK.md)
+- [Canonical MØNO character bible V2](docs/MONO_CHARACTER_BIBLE_V2.md) — the user-supplied 2026-12-01 reference image is now the visual source of truth; this supersedes conflicting older character descriptions.
+- [OminiUI × NOVA workflow](docs/OMINIUI_MONO_WORKFLOW.md)
+- [30-second MØNO Reels format](docs/MONO_REELS_FORMAT.md)
 - [Free Android workflow](docs/FREE_ANDROID_WORKFLOW.md)
 - [Provider integration roadmap](docs/PROVIDER_INTEGRATION_ROADMAP.md)
 
 ## Current status
 
-- Story and shot plan: drafted.
-- Character identity specification: documented.
+- Episode 001 story and shot plan: drafted.
+- Canonical MØNO V2 visual identity: documented from the supplied reference image.
+- OminiUI handoff: documented; actual MCP connection still requires a running OminiUI instance and configured servers.
 - NOVA browser prototype: available under `frontend/`; its current canvas renderer is a basic WebM prototype, not the finished episode.
 - Cinematic scene clips and final voice tracks: not yet produced.
 - MP4 export: not yet implemented.
