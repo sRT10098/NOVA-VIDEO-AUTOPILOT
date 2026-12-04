@@ -1,0 +1,39 @@
+name: Generate MØNO Offline Reel
+on:
+  workflow_dispatch:
+    inputs:
+      output:
+        description: Output MP4 path
+        required: true
+        default: outputs/mono_reel_001_offline.mp4
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-lato
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade Pillow numpy
+      - name: Validate Python scripts
+        run: python -m py_compile tools/generate_mono_reel.py tools/render_reel.py
+      - name: Generate the offline MØNO reel
+        env:
+          OUTPUT: ${{ inputs.output }}
+        run: python tools/generate_mono_reel.py --output "$OUTPUT"
+      - name: Verify the MP4
+        env:
+          OUTPUT: ${{ inputs.output }}
+        run: |
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of json "$OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mono-reel-001-offline
+          path: ${{ inputs.output }}
+          if-no-files-found: error
+          retention-days: 7

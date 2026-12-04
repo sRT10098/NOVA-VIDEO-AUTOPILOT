@@ -1,0 +1,16 @@
+{
+  "title": "Why Do We Replay Conversations?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "scenes": [
+    {"id":"shot_01","type":"video","file":"assets/shot_01.mp4","duration":3},
+    {"id":"shot_02","type":"video","file":"assets/shot_02.mp4","duration":4},
+    {"id":"shot_03","type":"video","file":"assets/shot_03.mp4","duration":5},
+    {"id":"shot_04","type":"video","file":"assets/shot_04.mp4","duration":5},
+    {"id":"shot_05","type":"video","file":"assets/shot_05.mp4","duration":7},
+    {"id":"shot_06","type":"video","file":"assets/shot_06.mp4","duration":6}
+  ],
+  "audio":{"voice":"assets/narration.wav","music":"assets/music.wav","music_volume":0.10},
+  "subtitles":"assets/captions.srt"
+}

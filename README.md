@@ -1,42 +1,35 @@
 # NOVA VIDEO AUTOPILOT
 
-A mobile-first, on-demand video production workspace. The current focus is MØNO — Episode 001: THE ARRIVAL, with a new short-form Reels workflow.
+A mobile-first, on-demand video production workspace. Current focus: MØNO short-form Reels.
 
-## Project goals
-
+## Goals
 - Plan scenes, narration, sound and subtitles.
-- Keep a consistent character identity across shots.
+- Preserve the canonical MØNO V2 identity.
 - Prepare OminiUI/MCP creative workflows and import approved outputs.
-- Assemble user-approved media into a finished video.
-- Prefer local/free tools and transparent production status.
+- Generate an offline motion-graphics fallback with no paid API.
+- Assemble approved media into a finished MP4.
 
-## Principles
-
-- No paid API, subscription, trial, or AI quota is used without explicit approval.
-- Keep API keys and secrets out of the repository.
-- Never label a storyboard, placeholder, or text-card render as a finished cinematic video.
-- Prefer mobile-first workflows and local media handling.
-
-## Current project files
-
-- [Episode 001 script](docs/EPISODE_001_THE_ARRIVAL.md)
-- [Episode 001 production pack](docs/EPISODE_001_PRODUCTION_PACK.md)
-- [Canonical MØNO character bible V2](docs/MONO_CHARACTER_BIBLE_V2.md) — the user-supplied 2026-12-01 reference image is now the visual source of truth; this supersedes conflicting older character descriptions.
-- [OminiUI × NOVA workflow](docs/OMINIUI_MONO_WORKFLOW.md)
-- [30-second MØNO Reels format](docs/MONO_REELS_FORMAT.md)
-- [Free Android workflow](docs/FREE_ANDROID_WORKFLOW.md)
-- [Provider integration roadmap](docs/PROVIDER_INTEGRATION_ROADMAP.md)
+## Key files
+- Canonical character bible: docs/MONO_CHARACTER_BIBLE_V2.md
+- OminiUI workflow: docs/OMINIUI_MONO_WORKFLOW.md
+- OminiUI + MITO compatibility: docs/OMINIUI_MITO_COMPATIBILITY.md
+- Reel 001 script: docs/REEL_001_REPLAYING_CONVERSATIONS.md
+- Offline MØNO generator: tools/generate_mono_reel.py
+- Offline generator guide: docs/OFFLINE_MONO_GENERATOR.md
+- Offline GitHub Actions workflow: .github/workflows/generate-mono-reel.yml
+- FFmpeg assembly renderer: tools/render_reel.py
+- FFmpeg render guide: docs/RENDER_PIPELINE.md
 
 ## Current status
+- Canonical MØNO V2 identity and first short script are documented.
+- Offline 30-second motion-graphics generator is available; it creates a real MP4 without paid API credits.
+- The offline style is 2D motion graphics, not photorealistic AI footage.
+- The FFmpeg assembly stage can combine reviewed clips, narration, music and captions.
+- MITO MCP uses OAuth; upstream OminiUI integration needs a compatible OAuth client or a supported hosted client.
+- Cinematic AI footage still requires an authorized video provider and available credits.
 
-- Episode 001 story and shot plan: drafted.
-- Canonical MØNO V2 visual identity: documented from the supplied reference image.
-- OminiUI handoff: documented; actual MCP connection still requires a running OminiUI instance and configured servers.
-- NOVA browser prototype: available under `frontend/`; its current canvas renderer is a basic WebM prototype, not the finished episode.
-- Cinematic scene clips and final voice tracks: not yet produced.
-- MP4 export: not yet implemented.
-- Piper narration API: backend code exists but requires deployment and voice models; GitHub Pages alone cannot run it.
+## Generate a preview
+Run Actions → Generate MØNO Offline Reel. Download the `mono-reel-001-offline` artifact after the workflow succeeds.
 
-## Free production policy
-
-The first suggested Android editor is LibreCuts via its official F-Droid listing. It is beta software; test a short clip before using it for a final export. No paid provider should be invoked without explicit approval.
+## Assemble cinematic footage
+Add reviewed scene clips and audio to the episode assets folder, prepare a manifest, then run the FFmpeg render workflow.
