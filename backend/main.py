@@ -34,7 +34,12 @@ def dashboard():
     return FileResponse(ROOT / "frontend" / "index.html")
 
 
-@app.get("/motion", include_in_schema=False)\ndef motion_studio():\n    return FileResponse(ROOT / "frontend" / "mono-motion-studio.html")\n\n\n@app.get("/health")
+@app.get("/motion", include_in_schema=False)
+def motion_studio():
+    return FileResponse(ROOT / "frontend" / "mono-motion-studio.html")
+
+
+@app.get("/health")
 def health():
     data_dir = Path(os.getenv("PIPER_DATA_DIR", ROOT / "models")).resolve()
     fa_voice = os.getenv("PIPER_FA_VOICE", "fa_IR-amir-medium")
