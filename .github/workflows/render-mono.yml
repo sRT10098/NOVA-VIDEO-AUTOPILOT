@@ -12,6 +12,8 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+  env:
+    GIVEMOTION_CHROME_ARGS: --no-sandbox
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,6 +28,7 @@ jobs:
           npm install --global givemotion@0.1.8
           npx givemotion install
           npx givemotion doctor
+          npx givemotion skill
       - name: Validate composition
         run: npx givemotion check videos/last-goodbye/video.html
       - name: Render MP4
