@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-width="1080" data-height="1920" data-fps="30" data-duration="24" data-background="#030711">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MØNO — The Last Goodbye</title>
+<style>
+/*
+LOOK: restrained cinematic science-fiction realism, deep navy / cold steel / warm Earthlight.
+TYPE: Space Grotesk + Inter; one final sentence only.
+MOTION: slow camera drift, parallax stars, a human-scale gesture, light travelling across the glass.
+SHOT LIST:
+0–4s Earth fills the window; hook is the tiny lone figure in silhouette.
+4–9s camera eases back to reveal the empty cabin and the last astronaut.
+9–15s one gloved hand rises to the glass; warm light touches the helmet.
+15–20s Earth slowly recedes; the astronaut remains still.
+20–24s hold on Earth and reveal: SOMEDAY, YOU'LL MISS THESE DAYS.
+*/
+@font-face{font-family:Space Grotesk;src:local("Space Grotesk")}
+:root{--ink:#f4f2ec;--muted:#a8b5c5;--gold:#e6c18a}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030711;color:var(--ink);font-family:Inter,Arial,sans-serif}
+.scene{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#14243a 0,#07101f 52%,#02050d 100%)}
+.space{position:absolute;inset:-4%;transform:scale(1.05);background:
+ radial-gradient(1.5px 1.5px at 10% 18%,#fff9,transparent 70%),
+ radial-gradient(1px 1px at 22% 43%,#fff8,transparent 70%),
+ radial-gradient(2px 2px at 79% 23%,#fff9,transparent 70%),
+ radial-gradient(1px 1px at 66% 64%,#fff8,transparent 70%),
+ radial-gradient(1.5px 1.5px at 88% 76%,#fff9,transparent 70%),
+ radial-gradient(1px 1px at 38% 12%,#fff8,transparent 70%),
+ radial-gradient(1px 1px at 54% 28%,#fff8,transparent 70%),
+ radial-gradient(1.5px 1.5px at 6% 71%,#fff8,transparent 70%),
+ radial-gradient(1px 1px at 94% 46%,#fff8,transparent 70%);opacity:.85}
+.earth-wrap{position:absolute;width:1350px;height:1350px;left:50%;top:48%;transform:translate(-50%,-50%) scale(1.12);border-radius:50%;filter:drop-shadow(0 0 42px #58a9df55); }
+.earth{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:
+ radial-gradient(ellipse at 35% 36%,#9dc8d7 0 2%,transparent 18%),
+ radial-gradient(ellipse at 62% 48%,#4f997d 0 9%,transparent 21%),
+ radial-gradient(ellipse at 28% 65%,#4b886e 0 12%,transparent 23%),
+ radial-gradient(ellipse at 67% 26%,#87b1a3 0 8%,transparent 19%),
+ radial-gradient(ellipse at 50% 48%,#347da8 0,#155078 42%,#071c39 72%,#020817 100%)}
+.earth:before{content:"";position:absolute;inset:-5%;border-radius:50%;background:
+ repeating-linear-gradient(22deg,transparent 0 70px,#d2e7dd0c 72px 75px,transparent 78px 150px),
+ radial-gradient(ellipse at 35% 42%,#d4eee5aa 0 1%,transparent 12%),
+ radial-gradient(ellipse at 55% 60%,#d4eee577 0 1%,transparent 10%);filter:blur(8px)}
+.earth:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -100px -20px 150px #000b,inset 20px 0 55px #9ddfff22,0 0 0 4px #a5e5ff55}
+.atmosphere{position:absolute;inset:-8px;border:10px solid #8bdcff88;border-radius:50%;filter:blur(15px);box-shadow:0 0 60px #54b9ff66}
+.window{position:absolute;left:50%;top:42%;width:920px;height:1120px;transform:translate(-50%,-50%);border:28px solid #1a2636;border-radius:460px;box-shadow:0 0 0 5px #8c9aaa55, inset 0 0 50px #000b,0 30px 90px #000a;overflow:hidden}
+.window:before{content:"";position:absolute;inset:0;border:5px solid #aeb9c655;border-radius:inherit;z-index:5;pointer-events:none}
+.window:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#fff1,transparent 22% 73%,#d5e8ff0a);z-index:4}
+.reflection{position:absolute;left:7%;top:7%;width:24%;height:70%;border-left:3px solid #d5e5f433;transform:skew(-18deg);filter:blur(3px);z-index:6}
+.cabin{position:absolute;inset:0;background:linear-gradient(90deg,#050912 0 5%,transparent 22% 78%,#050912 95%),linear-gradient(0deg,#050912 0 8%,transparent 30% 82%,#050912 100%);pointer-events:none;z-index:8}
+.console{position:absolute;bottom:-15px;left:-4%;width:108%;height:350px;background:linear-gradient(180deg,#263345,#101824 24%,#050a12 100%);clip-path:polygon(0 32%,20% 0,80% 0,100% 32%,100% 100%,0 100%);z-index:9;box-shadow:0 -20px 80px #000}
+.console:before{content:"";position:absolute;left:22%;right:22%;top:48px;height:3px;background:linear-gradient(90deg,transparent,#9eb7c9aa,transparent);box-shadow:0 0 20px #9bc5e455}
+.console:after{content:"";position:absolute;left:35%;right:35%;top:90px;height:26px;border-radius:6px;background:linear-gradient(90deg,#172e3b,#35576a,#172e3b);box-shadow:0 0 30px #4ba9ce22}
+.astronaut{position:absolute;z-index:7;left:50%;bottom:160px;width:420px;height:750px;transform:translateX(-50%)}
+.pack{position:absolute;left:82px;top:270px;width:260px;height:390px;border-radius:90px 90px 45px 45px;background:linear-gradient(90deg,#111c2a,#354457 48%,#121d2b);box-shadow:inset 10px 0 25px #aab8c522,0 30px 60px #0009}
+.torso{position:absolute;left:105px;top:260px;width:220px;height:390px;border-radius:95px 95px 45px 45px;background:linear-gradient(100deg,#aeb9c5,#f4f5f2 34%,#9aa8b6 70%,#344254);box-shadow:inset -22px 0 35px #0a1422aa,0 20px 50px #0009}
+.torso:before{content:"";position:absolute;left:20px;right:20px;top:55px;height:5px;background:#50617588;box-shadow:0 32px 0 #50617555,0 64px 0 #50617533}
+.helmet{position:absolute;left:87px;top:10px;width:255px;height:270px;border-radius:48% 48% 45% 45%;background:linear-gradient(115deg,#eef4f7,#9cabb9 45%,#344355 76%,#111b29);box-shadow:inset -18px -20px 35px #06101f99,0 0 35px #b3d5ed22}
+.visor{position:absolute;inset:25px 22px 34px;border-radius:48%;background:radial-gradient(ellipse at 32% 26%,#d5efff88,transparent 16%),linear-gradient(145deg,#142c43,#030912 65%);border:8px solid #e6edf2;box-shadow:inset 0 0 40px #000,0 0 0 2px #26384a}
+.visor:after{content:"";position:absolute;left:20%;top:12%;width:28%;height:60%;background:linear-gradient(90deg,#d9f1ff33,transparent);transform:skew(-20deg);filter:blur(8px)}
+.arm{position:absolute;top:330px;width:72px;height:330px;border-radius:50px;background:linear-gradient(90deg,#8292a3,#eef2f4 45%,#68798b);transform-origin:top center;box-shadow:inset -9px 0 15px #101c2b88}
+.arm.left{left:60px;transform:rotate(22deg)}
+.arm.right{right:50px;transform:rotate(-25deg)}
+.glove{position:absolute;right:3px;top:595px;width:74px;height:85px;border-radius:42% 42% 48% 48%;background:linear-gradient(90deg,#8c9aa9,#f2f4f2,#657487);transform:rotate(-24deg)}
+.leg{position:absolute;top:590px;width:95px;height:230px;border-radius:45px;background:linear-gradient(90deg,#75869a,#e2e8eb 48%,#4d5e70)}
+.leg.l{left:112px;transform:rotate(8deg)}.leg.r{right:112px;transform:rotate(-8deg)}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 0 30%,#0007 80%);pointer-events:none;z-index:10}
+.line{position:absolute;z-index:12;left:0;right:0;bottom:140px;text-align:center;font-family:"Space Grotesk",Inter,sans-serif;font-size:54px;font-weight:600;letter-spacing:.11em;color:#f5f0e8;text-shadow:0 3px 30px #000;opacity:0}
+.line .gold{color:#e7c89a}
+.dust{position:absolute;inset:0;z-index:11;pointer-events:none;background:radial-gradient(2px 2px at 20% 60%,#fff7,transparent),radial-gradient(1px 1px at 80% 42%,#fff7,transparent),radial-gradient(2px 2px at 70% 77%,#fff5,transparent)}
+@media(max-width:700px){.line{font-size:38px}}
+</style>
+</head>
+<body>
+<section class="scene">
+ <div class="space"></div>
+ <div class="window">
+  <div class="earth-wrap"><div class="earth"></div><div class="atmosphere"></div></div>
+  <div class="reflection"></div>
+ </div>
+ <div class="cabin"></div>
+ <div class="astronaut">
+  <div class="pack"></div><div class="leg l"></div><div class="leg r"></div>
+  <div class="torso"></div><div class="arm left"></div><div class="arm right"></div><div class="glove"></div>
+  <div class="helmet"><div class="visor"></div></div>
+ </div>
+ <div class="console"></div><div class="glow"></div><div class="dust"></div>
+ <div class="line" id="ending">SOMEDAY, YOU'LL MISS<br><span class="gold">THESE DAYS.</span></div>
+</section>
+<script>
+gm.timeline('.scene')
+ .from('.space',{opacity:0,duration:2},0)
+ .from('.earth-wrap',{scale:1.28,opacity:0,duration:4.5,ease:'sine.out'},0)
+ .to('.earth-wrap',{x:0,y:-80,scale:.91,duration:17,ease:'sine.inOut'},4)
+ .from('.window',{scale:1.08,opacity:0,duration:2.4,ease:'power2.out'},0)
+ .from('.astronaut',{y:90,opacity:0,duration:3,ease:'power3.out'},4.2)
+ .to('.astronaut .arm.right',{rotate:-4,duration:2.6,ease:'sine.inOut'},9.2)
+ .to('.astronaut .glove',{x:-10,y:-120,rotate:-8,duration:2.8,ease:'sine.inOut'},9.2)
+ .to('.astronaut .helmet',{filter:'drop-shadow(0 0 34px #e6c18a66)',duration:2.8,ease:'sine.inOut'},10)
+ .from('.line',{y:35,opacity:0,duration:1.5,ease:'power3.out'},20)
+ .to('.line',{opacity:1,duration:1.1},21)
+ .to('.scene',{filter:'brightness(.82)',duration:3,ease:'sine.inOut'},21);
+</script>
+</body></html>
