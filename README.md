@@ -35,3 +35,10 @@ A mobile-first, on-demand video production workspace. The current focus is MØNO
 ## Free production policy
 
 The first suggested Android editor is LibreCuts via its official F-Droid listing. It is beta software; test a short clip before using it for a final export. No paid provider should be invoked without explicit approval.
+
+## Free animation engine
+
+- Default code-to-video renderer: [GiveMotion](https://github.com/givemotion/givemotion) (MIT; no account or per-render credits).
+- NOVA's persistent production instructions: [MØNO video skill](.agents/skills/mono-video-production/SKILL.md).
+- Setup, requirements and limitations: [GiveMotion integration guide](docs/GIVEMOTION_INTEGRATION.md).
+- GiveMotion renders authored motion graphics to MP4; it is not a prompt-to-photorealistic-footage model. Rendering requires Node.js 20+, FFmpeg and Chrome/Chromium on an actual runner.
