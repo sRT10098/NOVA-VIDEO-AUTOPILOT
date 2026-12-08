@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MØNO Motion Studio — NOVA</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#111827;--line:#253047;--muted:#91a0b8;--gold:#e6b86a;--white:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2b47 0,#080b12 55%);color:var(--white);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:.14em}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px}
+.panel{background:linear-gradient(180deg,#121a29,#0d1420);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 16px 50px #0005}
+.preview{display:flex;justify-content:center;align-items:center;min-height:450px;background:#05070c;border-radius:12px;overflow:hidden}
+canvas{display:block;width:auto;height:min(70vh,680px);max-width:100%;aspect-ratio:9/16;background:#05070c}
+h2{font-size:15px;margin:0 0 12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.controls{display:grid;gap:13px}
+label{display:block;color:#cbd5e1;font-size:12px;margin-bottom:5px}
+input[type=text],input[type=number],select{width:100%;background:#090f1a;border:1px solid var(--line);color:white;border-radius:9px;padding:10px}
+input[type=file]{width:100%;font-size:12px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--gold)}
+.field{min-width:0}.field.full{grid-column:1/-1}
+button{border:1px solid var(--line);background:#172338;color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+button.primary{background:var(--gold);color:#17120a;border-color:var(--gold)}button:disabled{opacity:.5;cursor:wait}
+.note{font-size:12px;color:var(--muted)}.status{color:var(--gold);min-height:20px;font-size:12px}
+.timeline{height:8px;background:#26344a;border-radius:10px;overflow:hidden}.progress{height:100%;width:0;background:var(--gold)}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:12px}.preview{min-height:0}canvas{height:58vh}header{padding:14px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">NOVA <span>×</span> MØNO</div><div class="sub">MOTION STUDIO · EPISODE TOOL</div></div><div class="sub">9:16 · 720×1280 · 30 FPS</div></header>
+<main>
+<section class="panel">
+ <h2>Live composition</h2>
+ <div class="preview"><canvas id="screen" width="720" height="1280"></canvas></div>
+ <div class="row" style="margin-top:12px"><button id="play" class="primary">▶ Preview</button><button id="reset">↺ Reset</button><button id="render">● Render WebM</button></div>
+ <div class="timeline" style="margin-top:12px"><div class="progress" id="progress"></div></div>
+ <div class="status" id="status" aria-live="polite">Ready · Preview the scene or render a real video file.</div>
+</section>
+<aside class="panel">
+ <h2>Scene direction</h2>
+ <div class="controls">
+  <div class="field"><label for="caption">Closing line</label><input id="caption" type="text" value="SOMEDAY, YOU'LL MISS THESE DAYS."></div>
+  <div class="field"><label for="duration">Duration · seconds</label><input id="duration" type="number" min="5" max="20" value="9"></div>
+  <div class="field"><label for="mood">Light</label><select id="mood"><option value="sunset">Last sunlight</option><option value="night">Deep space</option><option value="dawn">Blue dawn</option></select></div>
+  <div class="field"><label for="earth">Optional Earth / space background image</label><input id="earth" type="file" accept="image/*"></div>
+  <div class="field"><label for="music">Optional soundtrack</label><input id="music" type="file" accept="audio/*"></div>
+  <div class="field"><label for="zoom">Camera push-in</label><input id="zoom" type="range" min="0" max="100" value="55"></div>
+  <div class="field"><label for="captionToggle">Caption visibility</label><select id="captionToggle"><option value="yes">Show closing line</option><option value="no">No text</option></select></div>
+  <div class="note">Upload a real Earth image and a music file to make the scene more cinematic. Files stay in this browser; nothing is uploaded. Render creates a WebM video from the moving canvas.</div>
+  <div class="note">For MP4 finishing, open the rendered file in your usual mobile editor and export as MP4.</div>
+ </div>
+</aside>
+</main>
+<audio id="audio" hidden></audio>
+<script>
+const canvas=document.getElementById('screen'),ctx=canvas.getContext('2d'),W=720,H=1280;
+const $=id=>document.getElementById(id);
+let bgImage=null,raf=0,startAt=0,playing=false,recording=false;
+const stars=Array.from({length:180},(_,i)=>({x:(i*137.51)%W,y:(i*311.17)%H,r:.6+(i%4)*.35,a:.2+(i%7)*.1}));
+function ease(t){return t*t*(3-2*t)}
+function draw(t=0){
+ const mood=$('mood').value;
+ const sky=ctx.createLinearGradient(0,0,0,H);
+ if(mood==='night'){sky.addColorStop(0,'#030713');sky.addColorStop(1,'#101d35')}
+ else if(mood==='dawn'){sky.addColorStop(0,'#122c50');sky.addColorStop(1,'#5e829e')}
+ else{sky.addColorStop(0,'#070d1d');sky.addColorStop(.55,'#263956');sky.addColorStop(1,'#d58b63')}
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ stars.forEach(s=>{ctx.globalAlpha=s.a*(.65+.35*Math.sin(t*2+s.x));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+ ctx.save();const z=1+ease(Math.min(1,t/9))*Number($('zoom').value)/600;
+ ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);
+ if(bgImage){drawCover(bgImage,0,0,W,H)}
+ else{
+  const earthY=610+Math.sin(t*.15)*7;
+  const g=ctx.createLinearGradient(0,earthY-160,0,H);g.addColorStop(0,'#2d8ab8');g.addColorStop(.15,'#17436d');g.addColorStop(1,'#071323');
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(370,earthY+510,670,640,0,Math.PI,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#8fe4ff';ctx.lineWidth=7;ctx.shadowColor='#69d9ff';ctx.shadowBlur=35;ctx.beginPath();ctx.ellipse(370,earthY+510,670,640,0,Math.PI,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;
+  for(let i=0;i<120;i++){let x=(i*83)%W,y=earthY+40+(i*29)%280;ctx.fillStyle='rgba(255,215,145,'+(.12+(i%5)*.05)+')';ctx.beginPath();ctx.arc(x,y,1.4+(i%3),0,Math.PI*2);ctx.fill()}
+ }
+ ctx.restore();
+ // spacecraft window frame
+ ctx.strokeStyle='#56647a';ctx.lineWidth=30;ctx.strokeRect(38,110,644,1010);
+ ctx.strokeStyle='#b8c2d0';ctx.lineWidth=3;ctx.strokeRect(52,124,616,982);
+ // minimalist astronaut MØNO
+ const rise=ease(Math.max(0,Math.min(1,(t-1.2)/2.3)));
+ const x=250+rise*12,y=850-rise*42;
+ ctx.save();ctx.translate(x,y);
+ // backpack + torso
+ ctx.fillStyle='#202a3a';roundRect(-66,65,58,150,18);ctx.fill();
+ ctx.fillStyle='#e9edf4';roundRect(-25,80,74,175,25);ctx.fill();
+ // legs
+ ctx.strokeStyle='#eef2f8';ctx.lineWidth=19;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(-5,235);ctx.lineTo(-32,350);ctx.lineTo(-48,400);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(28,235);ctx.lineTo(55,345);ctx.lineTo(75,398);ctx.stroke();
+ // arms, right hand slowly reaches glass
+ ctx.lineWidth=15;ctx.beginPath();ctx.moveTo(-25,105);ctx.lineTo(-85,190);ctx.lineTo(-92,260);ctx.stroke();
+ const reach=ease(Math.max(0,Math.min(1,(t-2.2)/2)));
+ ctx.beginPath();ctx.moveTo(43,110);ctx.lineTo(105-reach*18,180-reach*52);ctx.lineTo(125-reach*22,205-reach*95);ctx.stroke();
+ // round head + eyes
+ ctx.fillStyle='#f7f8fb';ctx.beginPath();ctx.arc(10,30,72,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#080b12';ctx.save();ctx.translate(10,30);ctx.rotate(-.08);ctx.fillRect(22,-26,9,38);ctx.fillRect(43,-22,9,32);ctx.restore();
+ // hand
+ ctx.fillStyle='#f7f8fb';ctx.beginPath();ctx.arc(125-reach*22,205-reach*95,13,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+ // farewell glow
+ const alpha=Math.max(0,Math.min(1,(t-4)/2))*(1-Math.max(0,(t-8)/1));
+ ctx.fillStyle='rgba(255,190,126,'+(.08*alpha)+')';ctx.fillRect(0,0,W,H);
+ if($('captionToggle').value==='yes'){
+  const text=$('caption').value.trim();ctx.textAlign='center';ctx.font='700 27px system-ui';ctx.fillStyle='rgba(255,255,255,'*1);ctx.shadowColor='#000';ctx.shadowBlur=12;
+  ctx.globalAlpha=Math.max(0,Math.min(1,(t-5)/1.2));ctx.fillText(text,W/2,1190,650);ctx.globalAlpha=1;ctx.shadowBlur=0;
+ }
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function drawCover(img,x,y,w,h){const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)}
+function tick(){if(!playing)return;const d=Number($('duration').value)||9,t=(performance.now()-startAt)/1000;draw(Math.min(d,t));$('progress').style.width=Math.min(100,t/d*100)+'%';if(t>=d){playing=false;return}raf=requestAnimationFrame(tick)}
+function reset(){playing=false;cancelAnimationFrame(raf);$('progress').style.width='0%';draw(0)}
+$('play').onclick=()=>{reset();playing=true;startAt=performance.now();tick()};
+$('reset').onclick=reset;
+$('mood').onchange=()=>draw(0);$('zoom').oninput=()=>draw(0);$('caption').oninput=()=>draw(8);$('captionToggle').onchange=()=>draw(8);
+$('earth').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{bgImage=im;draw(0);URL.revokeObjectURL(u)};im.src=u};
+$('music').onchange=e=>{const f=e.target.files[0];if(!f)return;$('audio').src=URL.createObjectURL(f);$('audio').load()};
+$('render').onclick=async()=>{
+ if(recording)return;const d=Math.max(5,Math.min(20,Number($('duration').value)||9));const stream=canvas.captureStream(30);
+ const audio=$('audio');let audioStream=null;
+ if(audio.src){try{audio.currentTime=0;audioStream=audio.captureStream();audioStream.getAudioTracks().forEach(tr=>stream.addTrack(tr))}catch(err){}}
+ const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+ if(!mime){$('status').textContent='This browser cannot record WebM. Try Chrome or Edge.';return}
+ const chunks=[],rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6500000});recording=true;$('render').disabled=true;$('status').textContent='Rendering your moving scene…';$('progress').style.width='0%';
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{const blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MONO-last-goodbye.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);recording=false;$('render').disabled=false;$('status').textContent='Done · WebM video exported. Use your editor to add final MP4 encoding if needed.';stream.getTracks().forEach(x=>x.stop())};
+ rec.start(250);if(audio.src){audio.volume=.85;audio.play().catch(()=>{})}
+ const t0=performance.now();function frame(){const t=(performance.now()-t0)/1000;draw(Math.min(d,t));$('progress').style.width=Math.min(100,t/d*100)+'%';if(t<d)requestAnimationFrame(frame);else{if(audio.src)audio.pause();rec.stop()}}requestAnimationFrame(frame);
+};
+draw(0);
+</script>
+</body></html>
